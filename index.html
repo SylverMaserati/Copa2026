@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panini Copa 2026</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:white;
+    text-align:center;
+}
+
+/* TOPO */
+.topo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.logo{ height:60px; }
+
+.counter-box{
+    background:#6d0f1b;
+    color:white;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:900;
+    font-size:14px;
+}
+
+.aviso{
+    background:gold;
+    padding:10px 25px;
+    display:inline-block;
+    margin:25px auto 15px;
+    font-weight:900;
+    border-radius:8px;
+}
+
+/* IMAGENS */
+.taca, .fig{ transition:0.4s ease; }
+
+.taca{
+    width:140px;
+    display:block;
+    margin:0 auto 15px;
+}
+
+.fig{
+    width:380px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.taca:hover,
+.fig:hover{
+    transform:scale(1.08);
+}
+
+/* TITULOS */
+h1{
+    font-size:48px;
+    margin:20px 0 5px;
+    font-weight:900;
+}
+
+.subtitulo{ font-weight:900; margin-top:10px; }
+
+.descricao{
+    margin-top:10px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.5;
+    color:#777;
+    font-weight:900;
+}
+
+/* ESCOLHA */
+.escolha{ margin:25px 0; }
+.escolha h2,
+.escolha p{ font-weight:900; margin:0; }
+.escolha h2{ margin-bottom:5px; }
+
+/* PRODUTOS */
+.produtos{
+    max-width:900px;
+    margin:40px auto;
+}
+
+.produto{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:2px solid #ddd;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:25px;
+    transition:0.3s ease;
+    cursor:pointer;
+    position:relative;
+}
+
+/* ZOOM */
+.produto:hover{
+    transform:scale(1.03);
+}
+
+/* NEON APENAS SELECIONADO */
+.produto.selected{
+    border:3px solid #00ff00;
+    box-shadow:0 0 25px #00ff00;
+}
+
+/* RADIO */
+.radio{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid #ccc;
+    background:white;
+    margin-right:15px;
+    position:relative;
+}
+
+.radio::after{
+    content:"";
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:transparent;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.produto.selected .radio{
+    border-color:#00ff00;
+}
+
+.produto.selected .radio::after{
+    background:#00ff00;
+}
+
+/* LAYOUT */
+.left{
+    display:flex;
+    align-items:center;
+    flex:1;
+}
+
+.produto img{
+    width:100px;
+    border-radius:10px;
+    margin-right:20px;
+}
+
+.info{
+    text-align:left;
+    font-weight:900;
+    color:#777;
+}
+
+.info h3{ color:black; }
+
+/* TAGS */
+.tags{ margin-top:5px; }
+
+.tag{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    margin-right:5px;
+    font-weight:900;
+}
+
+.fig-tag{
+    background:#eee;
+    color:#555;
+}
+
+.frete{
+    background:white;
+    color:#00ff00;
+    border:2px solid #00ff00;
+}
+
+/* PREÇOS */
+.preco{
+    text-align:right;
+    font-weight:900;
+}
+
+.preco-antigo{
+    text-decoration:line-through;
+    color:#999;
+    font-size:14px;
+}
+
+.preco-atual{
+    color:black;
+    font-size:28px;
+    font-weight:900;
+}
+
+.pix{
+    font-size:12px;
+    color:#999;
+    font-weight:900;
+}
+
+.economia{
+    font-size:14px;
+    color:#00aa00;
+    font-weight:900;
+}
+
+/* MAIS VENDIDO */
+.mais-vendido{
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#00c853;
+    color:white;
+    padding:6px 18px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:900;
+}
+</style>
+</head>
+<body>
+
+<div class="topo">
+    <img src="panini.png" class="logo">
+    <div class="counter-box">
+        Encerra em: <span id="timer">15:00</span>
+    </div>
+    <div class="counter-box">
+        Restam: <span id="unidades">172</span> Unidades
+    </div>
+</div>
+
+<div class="aviso">Compra única por CPF</div>
+
+<img src="taca.png" class="taca">
+
+<div class="subtitulo">
+ÁLBUM OFICIAL<br>
+EUA • Canadá • México
+</div>
+
+<h1>COPA 2026</h1>
+
+<div class="descricao">
+O maior evento do futebol mundial está chegando!<br><br>
+Garanta seu álbum de capa dura com 30, 60 ou 90 pacotes de figurinhas inclusos.
+</div>
+
+<p><strong>Apenas 5.000 unidades disponíveis para o Brasil!</strong></p>
+
+<img src="fig.png" class="fig">
+
+<div class="escolha">
+    <h2>Escolha seu Kit</h2>
+    <p>Quanto mais pacotes, mais chances de completar o álbum!</p>
+</div>
+
+<div class="produtos">
+
+<!-- KIT BÁSICO -->
+<div class="produto" onclick="selectProduct(this)">
+<div class="left">
+<div class="radio"></div>
+<img src="39.jpg">
+<div class="info">
+<h3>Kit Básico</h3>
+1 Álbum Capa Dura + 10 Pacotes
+<div class="tags">
+<span class="tag fig-tag">70 Figurinhas</span>
+<span class="tag frete">Frete Grátis</span>
+</div>
+</div>
+</div>
+<div class="preco">
+<div class="preco-antigo">R$59,90</div>
+<div class="preco-atual">R$39,90</div>
+<div class="pix">(via Pix)</div>
+<div class="economia">Economize R$20,00</div>
+</div>
+</div>
+
+<!-- KIT INICIANTE -->
+<div class="produto" onclick="selectProduct(this)">
+<div class="mais-vendido">MAIS VENDIDO</div>
+<div class="left">
+<div class="radio"></div>
+<img src="59.jpg">
+<div class="info">
+<h3>Kit Iniciante</h3>
+1 Álbum Capa Dura + 30 Pacotes
+<div class="tags">
+<span class="tag fig-tag">210 Figurinhas</span>
+<span class="tag frete">Frete Grátis</span>
+</div>
+</div>
+</div>
+<div class="preco">
+<div class="preco-antigo">R$89,90</div>
+<div class="preco-atual">R$59,90</div>
+<div class="pix">(via Pix)</div>
+<div class="economia">Economize R$30,00</div>
+</div>
+</div>
+
+<!-- KIT CAMPEÃO -->
+<div class="produto" onclick="selectProduct(this)">
+<div class="left">
+<div class="radio"></div>
+<img src="97.jpg">
+<div class="info">
+<h3>Kit Campeão</h3>
+1 Álbum Capa Dura + 60 Pacotes
+<div class="tags">
+<span class="tag fig-tag">420 Figurinhas</span>
+<span class="tag frete">Frete Grátis</span>
+</div>
+</div>
+</div>
+<div class="preco">
+<div class="preco-antigo">R$139,90</div>
+<div class="preco-atual">R$97,90</div>
+<div class="pix">(via Pix)</div>
+<div class="economia">Economize R$42,00</div>
+</div>
+</div>
+
+<!-- KIT COLECIONADOR -->
+<div class="produto selected" onclick="selectProduct(this)">
+<div class="left">
+<div class="radio"></div>
+<img src="139.jpg">
+<div class="info">
+<h3>Kit Colecionador</h3>
+2 Álbum Capa Dura + 120 Pacotes
+<div class="tags">
+<span class="tag fig-tag">840 Figurinhas</span>
+<span class="tag frete">Frete Grátis</span>
+</div>
+</div>
+</div>
+<div class="preco">
+<div class="preco-antigo">R$199,90</div>
+<div class="preco-atual">R$139,90</div>
+<div class="pix">(via Pix)</div>
+<div class="economia">Economize R$60,00</div>
+</div>
+</div>
+
+</div>
+
+<script>
+let time = 900;
+let unidades = 172;
+
+setInterval(function(){
+let minutes = Math.floor(time / 60);
+let seconds = time % 60;
+document.getElementById("timer").innerHTML =
+String(minutes).padStart(2,'0') + ":" + String(seconds).padStart(2,'0');
+
+if(time > 0){
+time--;
+if(unidades > 0 && time % 5 === 0){
+unidades--;
+document.getElementById("unidades").innerText = unidades;
+}
+}
+},1000);
+
+function selectProduct(el){
+document.querySelectorAll('.produto').forEach(p=>p.classList.remove('selected'));
+el.classList.add('selected');
+}
+</script>
+
+</body>
+</html>
